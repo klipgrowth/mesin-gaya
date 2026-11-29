@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+tmp/*
+!tmp/.gitkeep
+hasil/*
+!hasil/.gitkeep
+bahan/*.mp4
+bahan/*.mov
+bahan/*.mkv
+bahan/*.wav
+aset/musik/*
+!aset/musik/.gitkeep
+tests/sintetis.mp4
+tests/nada.wav
+*.zip

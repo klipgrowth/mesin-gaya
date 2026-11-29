@@ -1,0 +1,225 @@
+{
+ "gaya": "KINETIC",
+ "klip": {
+  "src": "bahan/klip1.mp4",
+  "mulai": 17.32,
+  "durasi": 15.85,
+  "geser_x": 0.55
+ },
+ "kata_json": "bahan/kata.json",
+ "proper": [
+  "Singapura",
+  "Indonesia",
+  "Pak",
+  "PM",
+  "Lala"
+ ],
+ "kata_kunci_lemon": [
+  "Singapura",
+  "membalas",
+  "kooperatif",
+  "terbesar",
+  "Indonesia",
+  "jual",
+  "beli",
+  "risk"
+ ],
+ "maks_kata_caption": 4,
+ "zoom": [
+  [
+   2.2,
+   3.9,
+   1.12
+  ],
+  [
+   6.1,
+   8.9,
+   1.05
+  ],
+  [
+   13.4,
+   15.85,
+   1.1
+  ]
+ ],
+ "elemen": [
+  {
+   "tipe": "label",
+   "teks": "TAPI KALAU",
+   "y": 108,
+   "s": 0.05,
+   "e": 3.9
+  },
+  {
+   "tipe": "judul",
+   "kata": [
+    [
+     "Singapura",
+     "putih",
+     0.12
+    ],
+    [
+     "membalas?",
+     "lemon",
+     0.5
+    ]
+   ],
+   "y": 135,
+   "jarak": 96,
+   "size": 92,
+   "s": 0.0,
+   "e": 3.9
+  },
+  {
+   "tipe": "slide",
+   "gelap": true,
+   "s": 3.9,
+   "e": 6.1,
+   "ikon": "reply",
+   "kecil": "kalau Singapura",
+   "tengah": "benar-benar",
+   "besar": [
+    "membalas"
+   ],
+   "besar_size": 112,
+   "kaki": "BEREAKSI LAH GITU",
+   "t": {
+    "ikon": 0.1,
+    "kecil": 0.2,
+    "tengah": 0.4,
+    "besar": 0.65,
+    "kaki": 1.2
+   }
+  },
+  {
+   "tipe": "label",
+   "teks": "BEREAKSI",
+   "y": 108,
+   "s": 6.15,
+   "e": 8.9
+  },
+  {
+   "tipe": "judul",
+   "kata": [
+    [
+     "bereaksi",
+     "putih",
+     6.2
+    ]
+   ],
+   "y": 135,
+   "size": 92,
+   "s": 6.1,
+   "e": 8.9
+  },
+  {
+   "tipe": "coret",
+   "x": 160,
+   "y": 203,
+   "w": 400,
+   "s": 6.85,
+   "dt": 0.3,
+   "e": 8.9
+  },
+  {
+   "tipe": "chip",
+   "teks": "in the good way",
+   "sub": "TIDAK",
+   "ikon": "thumbs_down",
+   "y": 700,
+   "s": 6.9,
+   "e": 8.9
+  },
+  {
+   "tipe": "chip",
+   "teks": "kooperatif",
+   "sub": "TIDAK",
+   "ikon": "broken_link",
+   "y": 774,
+   "s": 7.9,
+   "e": 8.9
+  },
+  {
+   "tipe": "slide",
+   "gelap": false,
+   "s": 8.9,
+   "e": 10.94,
+   "ikon": "swap",
+   "label": "ATAU OKE LAH",
+   "besar": [
+    "jual"
+   ],
+   "besar_size": 104,
+   "pil": "gue beli",
+   "pil_y": 790,
+   "t": {
+    "label": 0.05,
+    "ikon": 0.15,
+    "besar": 1.0,
+    "pil": 1.45
+   }
+  },
+  {
+   "tipe": "slide",
+   "gelap": true,
+   "s": 10.94,
+   "e": 13.4,
+   "ikon": "warning",
+   "kecil": "yang bisa dihadapi",
+   "besar": [
+    "risk",
+    "terbesar?"
+   ],
+   "besar_size": 118,
+   "t": {
+    "ikon": 0.1,
+    "kecil": 0.2,
+    "besar": 0.45
+   }
+  },
+  {
+   "tipe": "label",
+   "teks": "RISIKO",
+   "y": 108,
+   "s": 13.45,
+   "e": 15.85
+  },
+  {
+   "tipe": "judul",
+   "kata": [
+    [
+     "Indonesia",
+     "putih",
+     13.5
+    ],
+    [
+     "situasi ini?",
+     "lemon",
+     14.66
+    ]
+   ],
+   "y": 135,
+   "jarak": 96,
+   "size": 92,
+   "s": 13.4,
+   "e": 15.85
+  },
+  {
+   "tipe": "chip",
+   "teks": "Indonesia",
+   "sub": "RISIKO",
+   "ikon": "pin",
+   "y": 700,
+   "s": 13.9,
+   "e": 15.85
+  }
+ ],
+ "penutup": {
+  "durasi": 2.0,
+  "handle": "@klip.growth",
+  "cta": "Menurutmu, apa risiko terbesarnya?"
+ },
+ "catatan": "CTA usulan; musik belum ada.",
+ "musik": "",
+ "musik_mulai": 0.0
+}

@@ -1,0 +1,221 @@
+{
+ "gaya": "DEPTH",
+ "klip": {
+  "src": "bahan/klip1.mp4",
+  "mulai": 17.32,
+  "durasi": 15.85,
+  "geser_x": 0.55
+ },
+ "kata_json": "bahan/kata.json",
+ "proper": [
+  "Singapura",
+  "Indonesia",
+  "Pak",
+  "PM",
+  "Lala"
+ ],
+ "maks_kata_caption": 4,
+ "kata_kunci": [
+  "Singapura",
+  "membalas",
+  "kooperatif",
+  "terbesar",
+  "Indonesia",
+  "jual",
+  "beli",
+  "risk"
+ ],
+ "zoom": [
+  [
+   0.15,
+   1.2,
+   1.14
+  ],
+  [
+   8.9,
+   10.9,
+   1.06
+  ],
+  [
+   13.4,
+   15.85,
+   1.1
+  ]
+ ],
+ "segmen": [
+  {
+   "s": 0,
+   "e": 4.5,
+   "bg": "hijau",
+   "label": "TAPI KALAU TERNYATA",
+   "raksasa": [
+    {
+     "teks": "SINGAPURA",
+     "y": 330,
+     "size": 250,
+     "warna": "putih",
+     "alpha": 120
+    },
+    {
+     "teks": "BALAS",
+     "y": 720,
+     "size": 300,
+     "warna": "kuning",
+     "alpha": 55,
+     "outline": false,
+     "t": 3.3,
+     "v": -10
+    }
+   ],
+   "besar": [
+    {
+     "teks": "membalas?",
+     "t": 3.48,
+     "warna": "putih",
+     "size": 120
+    }
+   ]
+  },
+  {
+   "s": 4.5,
+   "e": 7.1,
+   "bg": "asli",
+   "label": "BEREAKSI LAH GITU",
+   "raksasa": [
+    {
+     "teks": "BEREAKSI",
+     "y": 260,
+     "size": 300,
+     "warna": "emas",
+     "alpha": 105
+    }
+   ],
+   "chip": [
+    [
+     "Singapura bereaksi",
+     520,
+     0.4
+    ]
+   ]
+  },
+  {
+   "s": 7.1,
+   "e": 8.94,
+   "bg": "krem",
+   "label": "TIDAK IN THE GOOD WAY",
+   "label_warna": "ink",
+   "raksasa": [
+    {
+     "teks": "KOOPERATIF",
+     "y": 330,
+     "size": 230,
+     "warna": "ink",
+     "alpha": 55,
+     "outline": false
+    }
+   ],
+   "besar": [
+    {
+     "teks": "tidak",
+     "t": 0.2,
+     "warna": "ink",
+     "size": 150
+    }
+   ],
+   "chip": [
+    [
+     "tidak kooperatif",
+     520,
+     0.8
+    ]
+   ]
+  },
+  {
+   "s": 8.94,
+   "e": 10.94,
+   "bg": "asli",
+   "label": "ATAU OKE LAH",
+   "raksasa": [
+    {
+     "teks": "JUAL",
+     "y": 300,
+     "size": 400,
+     "warna": "emas",
+     "alpha": 105
+    }
+   ],
+   "chip": [
+    [
+     "Jual",
+     520,
+     0.5
+    ],
+    [
+     "Beli",
+     582,
+     1.1
+    ]
+   ]
+  },
+  {
+   "s": 10.94,
+   "e": 13.4,
+   "bg": "hijau",
+   "label": "APA",
+   "raksasa": [
+    {
+     "teks": "RISK",
+     "y": 230,
+     "size": 420,
+     "warna": "putih",
+     "alpha": 120
+    }
+   ],
+   "besar": [
+    {
+     "teks": "terbesar?",
+     "t": 0.6,
+     "warna": "kuning",
+     "size": 120
+    }
+   ]
+  },
+  {
+   "s": 13.4,
+   "e": 15.85,
+   "bg": "asli",
+   "label": "BAGI",
+   "raksasa": [
+    {
+     "teks": "INDONESIA",
+     "y": 280,
+     "size": 260,
+     "warna": "emas",
+     "alpha": 105
+    }
+   ],
+   "besar": [
+    {
+     "teks": "Indonesia",
+     "t": 0.1,
+     "warna": "putih",
+     "size": 110
+    },
+    {
+     "teks": "situasi ini?",
+     "t": 1.26,
+     "warna": "kuning",
+     "size": 100,
+     "y": 250
+    }
+   ]
+  }
+ ],
+ "penutup": {
+  "durasi": 2.0,
+  "handle": "@klip.growth",
+  "cta": "Menurutmu, apa risiko terbesarnya?"
+ },
+ "musik": "",
+ "musik_mulai": 0.0
+}

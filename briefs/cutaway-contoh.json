@@ -1,0 +1,154 @@
+{
+ "gaya": "CUTAWAY",
+ "klip": {
+  "src": "bahan/klip1.mp4",
+  "mulai": 17.32,
+  "durasi": 15.85,
+  "geser_x": 0.55
+ },
+ "kata_json": "bahan/kata.json",
+ "proper": [
+  "Singapura",
+  "Indonesia",
+  "Pak",
+  "PM",
+  "Lala"
+ ],
+ "maks_kata_caption": 5,
+ "kunci": {
+  "merah": [
+   "Singapura",
+   "membalas",
+   "terbesar",
+   "Indonesia",
+   "risk"
+  ],
+  "kotak": [
+   "kooperatif"
+  ],
+  "coret": []
+ },
+ "zoom": [
+  [
+   0.15,
+   1.2,
+   1.12
+  ],
+  [
+   7.1,
+   8.9,
+   1.08
+  ],
+  [
+   13.4,
+   15.85,
+   1.1
+  ]
+ ],
+ "cutaway": [
+  {
+   "s": 1.3,
+   "e": 3.45,
+   "bg": "terang",
+   "badge": [
+    {
+     "ikon": "skyline",
+     "pil": "SINGAPURA"
+    },
+    {
+     "ikon": "quote",
+     "pil": "QUOTE-UNQUOTE"
+    }
+   ],
+   "baris": [
+    "Singapura",
+    "BENAR-BENAR"
+   ],
+   "gambar": "singapura"
+  },
+  {
+   "s": 5.46,
+   "e": 7.1,
+   "bg": "terang",
+   "badge": [
+    {
+     "ikon": "dial",
+     "pil": "BEREAKSI"
+    }
+   ],
+   "baris": [
+    "Bereaksi dan",
+    "BEREAKSI TIDAK"
+   ],
+   "gambar": "balas",
+   "gambar_maks": [
+    300,
+    300
+   ],
+   "gambar_merah": true
+  },
+  {
+   "s": 8.94,
+   "e": 10.94,
+   "bg": "gelap",
+   "badge": [
+    {
+     "ikon": "tag",
+     "pil": "JUAL"
+    },
+    {
+     "ikon": "cart",
+     "pil": "BELI"
+    }
+   ],
+   "baris": [
+    "Oke lah lu jual",
+    "GUE BELI"
+   ],
+   "gambar": "uang",
+   "gambar_maks": [
+    560,
+    360
+   ]
+  },
+  {
+   "s": 10.94,
+   "e": 13.4,
+   "bg": "terang",
+   "badge": [
+    {
+     "ikon": "warning",
+     "pil": "RISK"
+    }
+   ],
+   "baris": [
+    "Apa risk",
+    "TERBESAR?"
+   ],
+   "gambar": "tameng"
+  },
+  {
+   "s": 13.4,
+   "e": 14.6,
+   "bg": "terang",
+   "badge": [
+    {
+     "ikon": "pin",
+     "pil": "INDONESIA"
+    }
+   ],
+   "baris": [
+    "Bagi",
+    "INDONESIA"
+   ],
+   "gambar": "peta"
+  }
+ ],
+ "penutup": {
+  "durasi": 2.0,
+  "handle": "@klip.growth",
+  "cta": "Menurutmu, apa risiko terbesarnya?"
+ },
+ "musik": "",
+ "musik_mulai": 0.0
+}

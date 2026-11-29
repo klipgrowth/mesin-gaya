@@ -1,0 +1,178 @@
+{
+ "gaya": "MIDNIGHT",
+ "klip": {
+  "src": "bahan/klip1.mp4",
+  "mulai": 17.32,
+  "durasi": 15.85,
+  "geser_x": 0.55
+ },
+ "kata_json": "bahan/kata.json",
+ "proper": [
+  "Singapura",
+  "Indonesia",
+  "Pak",
+  "PM",
+  "Lala"
+ ],
+ "maks_kata_caption": 5,
+ "kata_kunci": [
+  "Singapura",
+  "membalas",
+  "kooperatif",
+  "terbesar",
+  "Indonesia",
+  "jual",
+  "beli",
+  "risk",
+  "bereaksi"
+ ],
+ "zoom": [
+  [
+   0.0,
+   0.4,
+   1.0
+  ],
+  [
+   8.9,
+   10.9,
+   1.06
+  ],
+  [
+   13.4,
+   15.85,
+   1.1
+  ]
+ ],
+ "panel": [
+  {
+   "s": 1.3,
+   "e": 3.45,
+   "kartu": [
+    {
+     "label": "NEGARA",
+     "ikon": "skyline",
+     "besar": "Singapura",
+     "aksen": true,
+     "t": 0.0
+    },
+    {
+     "label": "KUTIPAN",
+     "ikon": "quote",
+     "kecil": "quote-unquote",
+     "besar": "benar-benar",
+     "t": 0.55
+    }
+   ]
+  },
+  {
+   "s": 3.48,
+   "e": 5.45,
+   "kartu": [
+    {
+     "label": "REAKSI",
+     "ikon": "reply",
+     "kecil": "kalau Singapura",
+     "besar": "membalas",
+     "aksen": true
+    }
+   ]
+  },
+  {
+   "s": 5.46,
+   "e": 7.1,
+   "kartu": [
+    {
+     "label": "SKALA REAKSI",
+     "ikon": "dial",
+     "kecil": "bereaksi",
+     "besar": "bereaksi",
+     "aksen": true
+    }
+   ]
+  },
+  {
+   "s": 7.1,
+   "e": 8.94,
+   "kartu": [
+    {
+     "label": "BUKAN",
+     "ikon": "thumbs_down",
+     "kecil": "in the",
+     "besar": "good way",
+     "t": 0.0
+    },
+    {
+     "label": "TIDAK",
+     "ikon": "broken_link",
+     "kecil": "kerja sama",
+     "besar": "kooperatif",
+     "aksen": true,
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "s": 8.94,
+   "e": 10.94,
+   "kartu": [
+    {
+     "label": "GUE",
+     "ikon": "tag",
+     "kecil": "penawaran",
+     "besar": "jual",
+     "aksen": true,
+     "t": 0.6
+    },
+    {
+     "label": "GUE",
+     "ikon": "cart",
+     "kecil": "permintaan",
+     "besar": "beli",
+     "t": 1.1
+    }
+   ]
+  },
+  {
+   "s": 10.94,
+   "e": 13.4,
+   "kartu": [
+    {
+     "label": "RISIKO",
+     "ikon": "warning",
+     "kecil": "yang bisa dihadapi",
+     "besar": "terbesar?",
+     "aksen": true,
+     "t": 0.7
+    }
+   ]
+  },
+  {
+   "s": 13.4,
+   "e": 15.85,
+   "kartu": [
+    {
+     "label": "NEGARA",
+     "ikon": "pin",
+     "kecil": "oleh",
+     "besar": "Indonesia",
+     "aksen": true,
+     "t": 0.1
+    },
+    {
+     "label": "SITUASI INI",
+     "ikon": "question",
+     "besar": "situasi ini?",
+     "t": 1.26
+    }
+   ]
+  }
+ ],
+ "penutup": {
+  "durasi": 2.0,
+  "handle": "@klip.growth",
+  "cta": "Menurutmu, apa risiko terbesarnya?"
+ },
+ "musik": "",
+ "musik_mulai": 0.0,
+ "zoom_dasar": 1.3
+}

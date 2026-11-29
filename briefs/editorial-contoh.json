@@ -1,0 +1,215 @@
+{
+ "gaya": "EDITORIAL",
+ "klip": {
+  "src": "bahan/klip1.mp4",
+  "mulai": 17.32,
+  "durasi": 15.85,
+  "geser_x": 0.55
+ },
+ "kata_json": "bahan/kata.json",
+ "proper": [
+  "Singapura",
+  "Indonesia",
+  "Pak",
+  "PM",
+  "Lala"
+ ],
+ "maks_kata_caption": 4,
+ "kata_kunci": [
+  "Singapura",
+  "membalas",
+  "kooperatif",
+  "terbesar",
+  "Indonesia",
+  "jual",
+  "beli",
+  "risk"
+ ],
+ "zoom": [
+  [
+   1.2,
+   3.4,
+   1.1
+  ],
+  [
+   8.9,
+   10.9,
+   1.06
+  ],
+  [
+   13.4,
+   15.85,
+   1.1
+  ]
+ ],
+ "elemen": [
+  {
+   "tipe": "kartu",
+   "s": 1.28,
+   "e": 4.5,
+   "tepi": "SINGAPURA",
+   "t": {
+    "kecil": 0.1,
+    "serif": 0.3,
+    "box": 2.4
+   },
+   "kecil": "tapi kalau ternyata",
+   "serif": "Singapura",
+   "objek": [
+    {
+     "nama": "singapura",
+     "cy": 700,
+     "maxw": 500,
+     "maxh": 360,
+     "t0": 0.15,
+     "t1": 2.2
+    },
+    {
+     "nama": "balas",
+     "cy": 690,
+     "maxw": 300,
+     "maxh": 270,
+     "t0": 2.2
+    }
+   ],
+   "box": "MEMBALAS."
+  },
+  {
+   "tipe": "wajah",
+   "s": 4.5,
+   "e": 7.1,
+   "label": "BEREAKSI LAH GITU",
+   "label_y": 625,
+   "garis": true,
+   "serif": [
+    [
+     "bereaksi",
+     "putih",
+     4.6,
+     650,
+     70
+    ]
+   ],
+   "notif": [
+    [
+     "Singapura",
+     "bereaksi",
+     545,
+     4.9,
+     "lonceng"
+    ]
+   ]
+  },
+  {
+   "tipe": "kartu",
+   "s": 7.1,
+   "e": 8.94,
+   "gelap": true,
+   "tepi": "DUA REAKSI",
+   "label": "BEREAKSI TIDAK",
+   "x": true,
+   "kecil": "in the good way",
+   "besar": "KOOPERATIF",
+   "vs": true,
+   "t": {
+    "label": 0.05,
+    "x": 0.1,
+    "kecil": 0.2,
+    "besar": 0.8,
+    "vs": 1.0,
+    "objek": 1.0
+   },
+   "objek": {
+    "nama": "jabat",
+    "cy": 905,
+    "maxw": 520,
+    "maxh": 230,
+    "plat": true
+   }
+  },
+  {
+   "tipe": "wajah",
+   "s": 8.94,
+   "e": 10.94,
+   "label": "ATAU OKE LAH",
+   "label_y": 520,
+   "notif": [
+    [
+     "Jual",
+     "Singapura jual",
+     590,
+     9.5
+    ],
+    [
+     "Beli",
+     "gue yang beli",
+     678,
+     10.1
+    ]
+   ]
+  },
+  {
+   "tipe": "kartu",
+   "s": 10.94,
+   "e": 13.4,
+   "tepi": "RISIKO",
+   "kecil": "apa risk",
+   "serif": "terbesar?",
+   "t": {
+    "kecil": 0.1,
+    "serif": 0.3,
+    "objek": 0.15,
+    "box": 1.7
+   },
+   "objek": {
+    "nama": "tameng",
+    "cy": 700,
+    "maxw": 300,
+    "maxh": 340
+   },
+   "box": "YANG BISA DIHADAPI"
+  },
+  {
+   "tipe": "kartu",
+   "s": 13.4,
+   "e": 14.66,
+   "tepi": "INDONESIA",
+   "kecil": "bisa dihadapi oleh",
+   "serif": "Indonesia",
+   "t": {
+    "kecil": 0.05,
+    "serif": 0.2,
+    "objek": 0.15
+   },
+   "objek": {
+    "nama": "peta",
+    "cy": 715,
+    "maxw": 560,
+    "maxh": 300
+   }
+  },
+  {
+   "tipe": "wajah",
+   "s": 14.66,
+   "e": 15.85,
+   "label": "KALAU SITUASI",
+   "label_y": 625,
+   "serif": [
+    [
+     "situasi ini?",
+     "lemon",
+     14.76,
+     665,
+     66
+    ]
+   ]
+  }
+ ],
+ "penutup": {
+  "durasi": 2.0,
+  "handle": "@klip.growth",
+  "cta": "Menurutmu, apa risiko terbesarnya?"
+ },
+ "musik": "",
+ "musik_mulai": 0.0
+}

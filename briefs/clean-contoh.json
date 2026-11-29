@@ -1,0 +1,142 @@
+{
+ "gaya": "CLEAN",
+ "klip": {
+  "src": "bahan/klip1.mp4",
+  "mulai": 17.32,
+  "durasi": 15.85,
+  "geser_x": 0.55
+ },
+ "kata_json": "bahan/kata.json",
+ "proper": [
+  "Singapura",
+  "Indonesia",
+  "Pak",
+  "PM",
+  "Lala"
+ ],
+ "kata_kunci_serif": [
+  "membalas",
+  "kooperatif",
+  "terbesar",
+  "Indonesia"
+ ],
+ "maks_kata_caption": 4,
+ "zoom": [
+  [
+   2.4,
+   3.9,
+   1.12
+  ],
+  [
+   8.0,
+   10.0,
+   1.1
+  ],
+  [
+   13.4,
+   15.85,
+   1.1
+  ]
+ ],
+ "elemen": [
+  {
+   "tipe": "pil",
+   "teks": "SINGAPURA MEMBALAS",
+   "s": 0.1,
+   "e": 1.25
+  },
+  {
+   "tipe": "ikon",
+   "nama": "skyline",
+   "s": 1.28,
+   "e": 2.0
+  },
+  {
+   "tipe": "ikon",
+   "nama": "quote",
+   "s": 2.0,
+   "e": 3.4
+  },
+  {
+   "tipe": "ikon",
+   "nama": "reply",
+   "s": 3.45,
+   "e": 3.9
+  },
+  {
+   "tipe": "kartu",
+   "s": 3.9,
+   "e": 6.4,
+   "label": "KALKULASI",
+   "kecil": "kalau Singapura",
+   "serif": "membalas.",
+   "ikon": "reply",
+   "pil": [
+    [
+     "tidak in the good way",
+     "putih",
+     4.9
+    ],
+    [
+     "tidak kooperatif",
+     "gelap",
+     5.2
+    ]
+   ]
+  },
+  {
+   "tipe": "ikon",
+   "nama": "thumbs_down",
+   "s": 6.84,
+   "e": 7.88
+  },
+  {
+   "tipe": "ikon",
+   "nama": "broken_link",
+   "s": 7.88,
+   "e": 8.95
+  },
+  {
+   "tipe": "ikon",
+   "nama": "swap",
+   "s": 9.7,
+   "e": 10.94
+  },
+  {
+   "tipe": "kartu",
+   "s": 10.94,
+   "e": 13.4,
+   "label": "RISIKO",
+   "kecil": "yang bisa dihadapi",
+   "serif": "risk terbesar?",
+   "ikon": "warning",
+   "pil": [
+    [
+     "Indonesia",
+     "putih",
+     11.9
+    ]
+   ]
+  },
+  {
+   "tipe": "ikon",
+   "nama": "pin",
+   "s": 13.45,
+   "e": 14.6
+  },
+  {
+   "tipe": "ikon",
+   "nama": "question",
+   "s": 14.66,
+   "e": 15.85
+  }
+ ],
+ "catatan": "handle @klip.growth; CTA usulan 'Menurutmu, apa risiko terbesarnya?'; musik: belum ada (opsional).",
+ "penutup": {
+  "durasi": 2.0,
+  "handle": "@klip.growth",
+  "cta": "Menurutmu, apa risiko terbesarnya?"
+ },
+ "musik": "",
+ "musik_mulai": 0.0
+}
