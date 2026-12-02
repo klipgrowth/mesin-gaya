@@ -63,7 +63,13 @@ def main():
     print(f"Memuat model {a.model} (pertama kali mengunduh)...", flush=True)
     model = WhisperModel(a.model, device="auto", compute_type="int8")   # int8 aman di CPU; GPU otomatis dipakai bila ada
     print("Mentranskrip...", flush=True)
-    segs, info = model.transcribe(a.video, language=a.bahasa, word_timestamps=True, beam_size=5,
+    # Audio didekode dengan ffmpeg, bukan PyAV bawaan faster-whisper (versi PyAV baru menolak argumen
+    # metadata_errors: "TypeError: open() got an unexpected keyword argument").
+    import subprocess, numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", a.video, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, np.float32)
+    segs, info = model.transcribe(audio, language=a.bahasa, word_timestamps=True, beam_size=5,
                                   condition_on_previous_text=False)
     mentah = [{"start": w.start, "end": w.end, "word": w.word} for s in segs for w in (s.words or [])]
     kata = bersihkan(mentah); tulis(kata, awalan)

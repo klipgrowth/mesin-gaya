@@ -25,7 +25,16 @@ def render_outro(path, cfg, fps=30, terang=False):
     BG = (246, 246, 244) if terang else (10, 10, 10); INKc = (24, 24, 24) if terang else (244, 244, 242)
     MUTEc = (130, 130, 128) if terang else (150, 150, 148); CARDc = (255, 255, 255) if terang else (26, 26, 26); LINEc = (222, 222, 218) if terang else (52, 52, 52)
     sz = 30
-    while gc.POP_M(sz).getlength(cta) > 410 and sz > 18: sz -= 1
+    while gc.POP_M(sz).getlength(cta) > 410 and sz > 24: sz -= 1
+    lines = [cta]
+    if gc.POP_M(sz).getlength(cta) > 410:   # CTA panjang (campaign): dua baris, kolom ketik ikut tinggi
+        ws_ = cta.split(); best = None
+        for j in range(1, len(ws_)):
+            a_, b_ = " ".join(ws_[:j]), " ".join(ws_[j:]); m_ = max(gc.POP_M(sz).getlength(a_), gc.POP_M(sz).getlength(b_))
+            if best is None or m_ < best[0]: best = (m_, [a_, b_])
+        lines = best[1]
+        while max(gc.POP_M(sz).getlength(l_) for l_ in lines) > 410 and sz > 18: sz -= 1
+    FH = 84 if len(lines) == 1 else 124
     fc = gc.POP_M(sz); fl = gc.POP_M(20); fb = gc.POP_B(36); fbig = gc.POP_B(150)
     proc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
                              "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(fps), path], stdin=subprocess.PIPE)
@@ -49,14 +58,18 @@ def render_outro(path, cfg, fps=30, terang=False):
         al = _out((t - 0.3) / 0.3); lab = "LEBIH BAIK SETIAP HARI"; x = 360 - (sum(fl.getlength(ch) for ch in lab) + 5 * (len(lab) - 1)) / 2
         for ch in lab: d.text((x, 490), ch, font=fl, fill=MUTEc + (int(255 * al),), anchor="lm"); x += fl.getlength(ch) + 5
         ee = _out((t - 0.35) / 0.3); y0 = 570 + int(26 * (1 - ee))
-        d.rounded_rectangle([60, y0, 660, y0 + 84], radius=42, fill=CARDc + (int(245 * ee),), outline=LINEc + (int(255 * ee),), width=2)
-        d.ellipse([84, y0 + 24, 120, y0 + 60], fill=ACC + (int(255 * ee),))
-        k = int(len(cta) * _clip((t - T0) / (T1 - T0)))
-        if ee > 0.5 and k > 0: d.text((140, y0 + 42), cta[:k], font=fc, fill=INKc + (255,), anchor="lm")
-        if ee > 0.5 and (k < len(cta) or int(t * 6) % 2 == 0):
-            cxp = 140 + fc.getlength(cta[:k]) + 4; d.rectangle([cxp, y0 + 26, cxp + 2, y0 + 58], fill=INKc + (255,))
+        d.rounded_rectangle([60, y0, 660, y0 + FH], radius=42, fill=CARDc + (int(245 * ee),), outline=LINEc + (int(255 * ee),), width=2)
+        d.ellipse([84, y0 + FH // 2 - 18, 120, y0 + FH // 2 + 18], fill=ACC + (int(255 * ee),))
+        tot = sum(len(l_) for l_ in lines); k = int(tot * _clip((t - T0) / (T1 - T0))); lh_ = 40
+        ly0 = y0 + FH // 2 - (len(lines) - 1) * lh_ / 2; rest = k; cur = (140, ly0)
+        for li, l_ in enumerate(lines):
+            kk = max(0, min(len(l_), rest)); rest -= len(l_); yy = ly0 + li * lh_
+            if ee > 0.5 and kk > 0: d.text((140, yy), l_[:kk], font=fc, fill=INKc + (255,), anchor="lm")
+            if kk > 0 or li == 0: cur = (140 + fc.getlength(l_[:kk]) + 4, yy)
+        if ee > 0.5 and (k < tot or int(t * 6) % 2 == 0):
+            d.rectangle([cur[0], cur[1] - 16, cur[0] + 2, cur[1] + 16], fill=INKc + (255,))
         done = t >= T1 + 0.05; sc = 1 + (0.18 * math.sin(_clip((t - T1 - 0.05) / 0.3) * math.pi) if done else 0)
-        r = 28 * sc; bx, by = 618, y0 + 42
+        r = 28 * sc; bx, by = 618, y0 + FH // 2
         d.ellipse([bx - r, by - r, bx + r, by + r], fill=((ACC if done else LINEc) + (int(255 * ee),)))
         ac = (255, 255, 255) if done else MUTEc
         d.line([(bx - 9, by), (bx + 9, by)], fill=ac + (255,), width=3); d.line([(bx + 2, by - 8), (bx + 10, by), (bx + 2, by + 8)], fill=ac + (255,), width=3, joint="curve")
@@ -78,6 +91,12 @@ def _is_terang(brief):
     k = brief["klip"]; ss = k.get("mulai", 0)
     r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-i", k["src"], "-t", "6", "-vf", "fps=2,scale=64:36,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
     return bool(r) and sum(r) / len(r) > 110
+
+
+def _outro_terang(brief):
+    """penutup.tema "terang"/"gelap" menimpa tema klip (mis. klip terang, penutup hitam)."""
+    tm = (brief.get("penutup") or {}).get("tema")
+    return (tm == "terang") if tm in ("terang", "gelap") else _is_terang(brief)
 
 
 def draw_judul(img, u, judul, terang, rem=9.0):
@@ -108,6 +127,53 @@ def draw_judul(img, u, judul, terang, rem=9.0):
     p = _out((u - 0.15 - wi * 0.11 - 0.1) / 0.45)
     if p > 0: d.rounded_rectangle([70, y - 36, 70 + last_w * p, y - 28], radius=4, fill=ACC + (255,))
     img.paste(card.convert("RGBA"), (0, 0))
+
+
+def headline_geom(hl):
+    """Ukuran headline: lebar 640 (x 40..680), sudut membulat; bawah di y_bawah (default 1024 = batas area aman bawah)."""
+    fs = int(hl.get("ukuran", 40)); f = gc.POP_B(fs); lh = int(fs * 1.2); n = len(hl["teks"])
+    th = 30 if hl.get("tag") else 0
+    pa = int(hl.get("pad_atas", 24)); bh = pa + n * lh + (8 + th if th else 4) + 14
+    if hl.get("mentok"):   # pita penuh mentok bawah layar; bagian atas diberi gradasi (lihat draw_headline)
+        bh += int(hl.get("pad_bawah", 40)); return f, fs, lh, th, 0, H - bh, W, H
+    y1 = int(hl.get("y_bawah", 1024)); y0 = y1 - bh
+    return f, fs, lh, th, 40, y0, 680, y1
+
+
+def draw_headline(img, u, hl, terang):
+    """Headline campaign: persegi bersudut bulat di bawah, teks kapital Poppins Bold, aksen oranye, tag "- NAMA -" oranye di bawah tengah.
+    hl = {s, e, teks[], aksen[], tag, ukuran, y_bawah}. Muncul cepat (fade + geser naik)."""
+    ACC = (255, 122, 0); BG = (246, 246, 244) if terang else (10, 10, 10); INKc = (24, 24, 24) if terang else (244, 244, 242)
+    if hl.get("warna") == "hitam": BG, INKc = (0, 0, 0), (255, 255, 255)   # pita hitam, teks putih + aksen oranye
+    elif hl.get("warna") == "putih": BG, INKc = (246, 246, 244), (24, 24, 24)
+    f, fs, lh, th, x0, y0, x1, y1 = headline_geom(hl); aksen = [x.lower() for x in hl.get("aksen", [])]
+    dur = hl["e"] - hl["s"]; a_in = _out(u / 0.18); a_out = 1 - _clip((u - (dur - 0.2)) / 0.2); a = a_in * a_out
+    dy = int(16 * (1 - a_in)); lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay, "RGBA")
+    if hl.get("mentok"):
+        G = int(hl.get("gradasi", 180)); dy = 0
+        op = float(hl.get("opasitas", 1.0))   # 1.0 = putih penuh, video tidak tembus di bawah
+        d.rectangle([x0, y0, x1, y1], fill=BG + (int(255 * op * a),))
+        for r in range(G):
+            v = (r + 1) / G; v = v * v * v * (v * (6 * v - 15) + 10)   # smootherstep: ujung atas sangat landai, menyatu dengan video
+            d.line([(0, y0 - G + r), (W, y0 - G + r)], fill=BG + (int(255 * op * a * v),))
+    else:
+        d.rounded_rectangle([x0, y0 + dy, x1, y1 + dy], radius=int(hl.get("radius", 16)), fill=BG + (int(242 * a),))
+    y = y0 + dy + int(hl.get("pad_atas", 24)) + fs // 2; wi = 0; sp = f.getlength(" ")
+    for ln in hl["teks"]:
+        x = 360 - f.getlength(ln) / 2
+        for w in ln.split():
+            al = _clip((u - 0.05 - wi * 0.03) / 0.15) * a_out
+            if al > 0:
+                col = ACC if re.sub(r"[.,!?]", "", w.lower()) in aksen else INKc
+                d.text((x, y), w, font=f, fill=col + (int(255 * al),), anchor="lm")
+            x += f.getlength(w) + sp; wi += 1
+        y += lh
+    tag = hl.get("tag")
+    if tag:
+        ft = gc.POP_B(22); txt = "- " + tag.upper() + " -"; tw = sum(ft.getlength(c) for c in txt) + 3 * (len(txt) - 1)
+        at = _clip((u - 0.2) / 0.2) * a_out; x = 360 - tw / 2; ty = y1 + dy - 14 - th / 2 - (int(hl.get("pad_bawah", 40)) if hl.get("mentok") else 0)
+        for c in txt: d.text((x, ty), c, font=ft, fill=ACC + (int(255 * at),), anchor="lm"); x += ft.getlength(c) + 3
+    img.alpha_composite(lay)
 
 
 def make_groups(words, kw, maxw_words, proper, maxpx=600):
@@ -147,7 +213,7 @@ def main():
     penutup = None if "--tanpa-outro" in sys.argv else brief.get("penutup")
     P = float((brief.get("judul") or {}).get("pra", 0.0))   # jeda awal: kartu judul tampil dulu, klip ditahan di bingkai pertama
     if "--outro-saja" in sys.argv:
-        render_outro(out, brief["penutup"], terang=_is_terang(brief)); print("Selesai (penutup saja):", out); return
+        render_outro(out, brief["penutup"], terang=_outro_terang(brief)); print("Selesai (penutup saja):", out); return
     final_out = out
     if penutup: out = os.path.join(TMP, "main_n.mp4")
 
@@ -188,12 +254,19 @@ def main():
             for k_ in ("a", "b"):
                 cxp, cyp = wd[k_]; wd[k_ + "x"] = max(0, min(1280 - wd["PW"], int(cxp - wd["PW"] / 2))); wd[k_ + "y"] = max(0, min(720 - wd["PH"], int(cyp - wd["PH"] / 2)))
     wide_en = "+".join(f"between(t,{x['s'] + P},{x['e'] + P})" for x in wide) or "0"
-    terms = [f"{pz - 1}*(min(max((t-{zs})/0.4,0),1)-min(max((t-{ze - 0.2})/0.2,0),1))" for (zs, ze, pz) in brief.get("zoom", [])]
-    z = ("1.0" + ("+" + "+".join(terms) if terms else "")).replace("(t-", f"((on/30)-{P}-")
+    TZ = f"((on/30)-{P})"; terms = []; yterms = []
+    for zz in brief.get("zoom", []):   # [mulai, akhir, persen] (punch-in halus) atau [mulai, akhir, persen, bias_y, 1] (potong keras per shot; bias_y 0 atas..1 bawah)
+        zs, ze, pz = zz[:3]
+        if len(zz) >= 5 and zz[4]:
+            w_ = f"between({TZ},{zs},{ze - 0.001})"; terms.append(f"{pz - 1}*{w_}")
+            if len(zz) >= 4: yterms.append(f"{zz[3] - 0.3}*{w_}")
+        else: terms.append(f"{pz - 1}*(min(max(({TZ}-{zs})/0.4,0),1)-min(max(({TZ}-{ze - 0.2})/0.2,0),1))")
+    z = "1.0" + ("+" + "+".join(terms) if terms else "")
+    ybias = "0.3" + ("+" + "+".join(yterms) if yterms else "")
     terang = _is_terang(brief); gn.CAPW = int(brief.get("tebal", 500)); gn.CAPFACE = (gc.POP_B if brief.get("font_subtitle") == "poppins" else None)
     grade = brief.get("gradasi", "eq=saturation=1.0" if terang else "eq=contrast=1.08:saturation=0.55:brightness=-0.16,curves=all='0/0 0.35/0.12 0.7/0.36 1/0.66',vignette=angle=PI/4.5")
     INK = (24, 24, 24); GREY_L = (120, 120, 118)
-    ACC_KW = (255, 226, 40); ACC_KW_S = (232, 100, 0); ACC = (255, 122, 0) if terang else (255, 160, 20)
+    ACC_KW = tuple(brief.get("warna_kunci", (255, 226, 40))); ACC_KW_S = (232, 100, 0); ACC = (255, 122, 0) if terang else (255, 160, 20)
     LABY, BARY = (120, 150) if terang else (gn.LAB_Y, gn.BAR_Y)
     enable = "+".join(f"between(t,{x['s'] + P},{x['e'] + P})" for x in split) or "0"
     bagi_l = [x for x in wide if x.get("mode") == "bagi"]
@@ -201,7 +274,7 @@ def main():
     nsplit = 2 + nvc; vc_ = "".join(f"[vc{i}]" for i in range(nvc))
     head = (f"[0:v]tpad=start_duration={P}:start_mode=clone,split={nsplit}[va][vb]{vc_};" if P > 0 else f"[0:v]split={nsplit}[va][vb]{vc_};")
     pieces = [head,
-              f"[va]crop=405:720:x='{CXE}':y=0,scale=1440:2560:flags=lanczos,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*0.3':d=1:s={W}x{H}:fps={FPS},{grade},format=yuv420p[face];",
+              f"[va]crop=405:720:x='{CXE}':y=0,scale=1440:2560:flags=lanczos,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*({ybias})':d=1:s={W}x{H}:fps={FPS},{grade},format=yuv420p[face];",
               f"[vb]crop={SW}:{SH}:{cx2}:0,scale={W}:{gn.SPLIT_H}:flags=lanczos,{grade},pad={W}:{H}:0:0:black,fps={FPS},format=yuv420p[spl];",
               f"[face][spl]overlay=0:0:enable='{enable}'[base0];"]
     if bagi_l:
@@ -242,21 +315,34 @@ def main():
         in_wide = any(x["s"] <= t < x["e"] for x in wide); in_bagi = any(x["s"] <= t < x["e"] and x.get("mode") == "bagi" for x in wide); in_split = any(x["s"] <= t < x["e"] for x in split) or (in_wide and not in_bagi)
         sh = (shade_wide if in_wide else shade_split) if in_split else shade_face
         if sh is not None: img.alpha_composite(sh)
+        for hl in brief.get("headline", []):   # headline di bawah subtitle dan label
+            if hl["s"] <= t < hl["e"]: draw_headline(img, t - hl["s"], hl, terang)
         d = ImageDraw.Draw(img, "RGBA")
         cap_y = 640 if in_bagi else (gn.SPLIT_CAP_Y if in_split else gn.CAP_Y)   # mode bagi: subtitle tepat di batas dua panel
+        for hl in brief.get("headline", []):
+            if hl["s"] <= t < hl["e"]: cap_y = min(cap_y, headline_geom(hl)[5] - (int(hl.get("jarak_sub", 55)) if hl.get("mentok") else 62))
         per_kata = brief.get("kata_mode", "baris") == "per-kata"
         for g in gdata:
             if g["s"] - 0.04 <= t < g["e"]:
                 if per_kata:
                     st = g["starts"]; i = max([k for k in range(len(st)) if st[k] - 0.02 <= t] or [0])
                     word, kw_ = g["toks"][i]; age = t - st[i]
+                    if brief.get("kapital"): word = word.upper()
                     sc = 0.55 + 0.45 * _out(age / 0.1) + (0.12 * math.sin(min(age / 0.2, 1.0) * math.pi))
                     dark = terang and (in_split or in_bagi)
                     col = (ACC_KW_S if dark else ACC_KW) if kw_ else (INK if dark else WHITE)
-                    size = int(brief.get("ukuran_kata", 58)); f = gn.SR(size, gn.CAPW)
+                    size = int(brief.get("ukuran_kata", 58)); f = gn.CAPFACE(size) if gn.CAPFACE else gn.SR(size, gn.CAPW)
+                    while f.getlength(word) > int(brief.get("lebar_kata", 560)) and size > 30:   # kata panjang: kecilkan agar tidak terpotong tepi layar
+                        size -= 2; f = gn.CAPFACE(size) if gn.CAPFACE else gn.SR(size, gn.CAPW)
                     lay = Image.new("RGBA", (W, 160), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay, "RGBA")
                     if dark: ld.text((W // 2, 80), word, font=f, fill=col + (255,), anchor="mm")
-                    else: ld.text((W // 2, 80), word, font=f, fill=col + (255,), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0, 240))
+                    elif brief.get("kontur", True): ld.text((W // 2, 80), word, font=f, fill=col + (255,), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0, 240))
+                    else:   # tanpa kontur: bayangan lembut saja
+                        from PIL import ImageFilter
+                        shl = Image.new("RGBA", (W, 160), (0, 0, 0, 0)); ImageDraw.Draw(shl).text((W // 2, 83), word, font=f, fill=(0, 0, 0, 255), anchor="mm")
+                        shl = shl.filter(ImageFilter.GaussianBlur(6)); shl.putalpha(shl.getchannel("A").point(lambda v: min(255, int(v * 1.6))))
+                        shl.alpha_composite(lay); lay = shl; ld = ImageDraw.Draw(lay, "RGBA")
+                        ld.text((W // 2, 80), word, font=f, fill=col + (255,), anchor="mm")
                     bb = lay.getbbox()
                     if bb:
                         lay = lay.crop(bb); nw, nh = max(1, int(lay.width * sc)), max(1, int(lay.height * sc))
@@ -294,6 +380,10 @@ def main():
                 if b["s"] <= t < b["e"]:
                     a = _out((t - b["s"]) / 0.3) * (1 - _clip((t - (b["e"] - 0.2)) / 0.2)); k = b["total"]; segw, gap = 104, 10
                     x0 = 360 - (k * segw + (k - 1) * gap) / 2
+                    if brief.get("bab_gaya") in ("pil", "pil-putih"):   # label campaign: pil oranye bersudut bulat, teks on-accent, tanpa garis progres
+                        fl_ = gn.SI(LAB - 2, 600); tw_ = fl_.getlength(b["label"]); yy = LABY + 8 + int(8 * (1 - a))
+                        d.rounded_rectangle([360 - tw_ / 2 - 20, yy - 24, 360 + tw_ / 2 + 20, yy + 24], radius=24, fill=rgba((255, 255, 255) if brief["bab_gaya"] == "pil-putih" else ACC, a))
+                        d.text((360, yy), b["label"], font=fl_, fill=rgba(ACC if brief["bab_gaya"] == "pil-putih" else (24, 24, 24), a), anchor="mm"); continue
                     gn.sh_text(d, (360, LABY + int(8 * (1 - a))), b["label"], gn.SI(LAB, 600), rgba(ACC, a), "mm", False)
                     for i in range(k):
                         xa = x0 + i * (segw + gap)
@@ -320,7 +410,7 @@ def main():
     for g in groups:
         if g[0]["start"] < dur: print(f"  {g[0]['start']:5.2f}-{g[-1]['end']:5.2f}  " + " ".join(ec.disp(w['word'], brief['proper']) for w in g))
     if penutup:
-        op = os.path.join(TMP, "outro_n.mp4"); render_outro(op, penutup, terang=_is_terang(brief))
+        op = os.path.join(TMP, "outro_n.mp4"); render_outro(op, penutup, terang=_outro_terang(brief))
         ec.gabung_outro(out, op, dur + P, penutup.get("durasi", 2.0), final_out, crf); out = final_out
     if brief.get("musik") and "--tanpa-musik" not in sys.argv:
         import musik; musik.terapkan(out, brief["musik"], brief.get("musik_mulai", 0.0)); print("Musik + ducking dipasang:", brief["musik"])
