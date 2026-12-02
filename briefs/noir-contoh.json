@@ -1,0 +1,101 @@
+{
+ "gaya": "NOIR",
+ "klip": {
+  "src": "bahan/klip1.mp4",
+  "mulai": 0.0,
+  "durasi": 25.37,
+  "geser_x": 0.57,
+  "geser_x_split": 0.51
+ },
+ "kata_json": "bahan/kata.json",
+ "proper": [],
+ "maks_kata_caption": 6,
+ "kata_kunci": [
+  "viral",
+  "kunci",
+  "retention",
+  "videomu"
+ ],
+ "judul": {
+  "teks": [
+   "Caranya membuat",
+   "video bisa viral"
+  ],
+  "s": 0.0,
+  "e": 2.0,
+  "aksen": [
+   "viral"
+  ],
+  "pra": 2.0,
+  "awal": 0.3
+ },
+ "bab": [
+  {
+   "s": 5.3,
+   "e": 14.7,
+   "label": "kunci",
+   "aktif": 1,
+   "total": 3
+  },
+  {
+   "s": 14.72,
+   "e": 20.9,
+   "label": "nonton dari awal sampai akhir",
+   "aktif": 2,
+   "total": 3
+  }
+ ],
+ "split": [
+  {
+   "s": 21.0,
+   "e": 25.37
+  }
+ ],
+ "tangga": [
+  {
+   "s": 21.0,
+   "e": 25.37,
+   "langkah": [
+    {
+     "label": "menonton",
+     "sub": "semakin lama",
+     "t": 0.0
+    },
+    {
+     "label": "ulang-ulang",
+     "sub": "bahkan",
+     "t": 1.75
+    },
+    {
+     "label": "viral",
+     "sub": "bisa",
+     "t": 3.95
+    }
+   ]
+  }
+ ],
+ "zoom": [
+  [
+   2.2,
+   4.2,
+   1.1
+  ],
+  [
+   16.1,
+   18.3,
+   1.08
+  ]
+ ],
+ "penutup": {
+  "durasi": 2.0,
+  "handle": "@klip.growth",
+  "cta": "Menurutmu, apa kunci video viral?"
+ },
+ "musik": "",
+ "musik_mulai": 0.0,
+ "tema": "auto",
+ "tebal": 700,
+ "kata_mode": "mesin-ketik",
+ "font_subtitle": "poppins",
+ "ukuran_kata": 58
+}

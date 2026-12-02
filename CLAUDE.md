@@ -1,6 +1,6 @@
 # Aturan kerja Claude di repo ini (mesin-gaya, akun @klip.growth)
 
-Repo ini adalah mesin render video. Aturan desain ada di `docs/brand-kit-v1.4.md` dan di skill `klip-growth-editor`; jika berbeda, kit di repo ini yang menang.
+Repo ini adalah mesin render video. Aturan desain ada di `docs/brand-kit-v1.5.md` dan di skill `klip-growth-editor`; jika berbeda, kit di repo ini yang menang.
 
 ## Memulai sesi
 1. Ambil repo ini lewat koneksi GitHub (add_repo, lalu clone sesuai petunjuknya) bila belum ada di sesi.

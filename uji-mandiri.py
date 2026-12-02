@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Uji mandiri mesin gaya. Membuat video sintetis lalu merender 6 gaya (5 dtk + penutup) dan mengecek hasilnya.
-Pakai: python3 uji-mandiri.py [clean kinetic editorial depth midnight cutaway musik]   (tanpa argumen = semua)"""
+"""Uji mandiri mesin gaya. Membuat video sintetis lalu merender 7 gaya (5 dtk + penutup) dan mengecek hasilnya.
+Pakai: python3 uji-mandiri.py [clean kinetic editorial depth midnight cutaway noir musik]   (tanpa argumen = semua)"""
 import os, sys, json, shutil, subprocess, time
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 os.makedirs("tmp", exist_ok=True); os.makedirs("hasil", exist_ok=True); os.makedirs("tests", exist_ok=True)
@@ -29,7 +29,7 @@ nobj = len([f for f in os.listdir("aset/objek") if f.endswith(".png")]) if os.pa
 cat("font dan objek", "OK" if not lost and nobj >= 16 else "GAGAL", f"{nobj} objek" + (f", font hilang: {lost}" if lost else ""))
 if any(r[1] == "GAGAL" for r in rows): print("\nAda pemeriksaan GAGAL, perbaiki dulu."); sys.exit(1)
 
-want = [a for a in sys.argv[1:]] or ["clean", "kinetic", "editorial", "depth", "midnight", "cutaway", "musik"]
+want = [a for a in sys.argv[1:]] or ["clean", "kinetic", "editorial", "depth", "midnight", "cutaway", "noir", "musik"]
 print("\n== Video sintetis ==")
 if not os.path.exists("tests/sintetis.mp4"):
     r = run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=30:duration=24",
@@ -44,8 +44,8 @@ def probe(p):
     j = json.loads(r.stdout); vs = [s for s in j["streams"] if s["codec_type"] == "video"]; au = [s for s in j["streams"] if s["codec_type"] == "audio"]
     return float(j["format"]["duration"]), vs[0]["width"], vs[0]["height"], bool(au)
 
-print("\n== Render 6 gaya (5 dtk + penutup 2 dtk) ==")
-for g in ("clean", "kinetic", "editorial", "depth", "midnight", "cutaway"):
+print("\n== Render 7 gaya (5 dtk + penutup 2 dtk) ==")
+for g in ("clean", "kinetic", "editorial", "depth", "midnight", "cutaway", "noir"):
     if g not in want: continue
     if g == "depth" and not depth_ok: cat("gaya depth", "DILEWATI", "onnxruntime tidak ada"); continue
     src = {"clean": "briefs/clean-contoh.json"}.get(g, f"briefs/{g}-contoh.json")
@@ -58,7 +58,8 @@ for g in ("clean", "kinetic", "editorial", "depth", "midnight", "cutaway"):
         err = (r.stderr or r.stdout); err = err.split("Traceback")[0].strip() or err[-400:]
         cat(f"gaya {g}", "GAGAL", err[:600].replace("\n", " | ")); continue
     d, w, h, au = probe(out)
-    ok = (w, h) == (720, 1280) and au and 6.5 <= d <= 7.3
+    pra = float((b.get("judul") or {}).get("pra", 0.0))   # kartu judul pra-gulir menambah durasi
+    ok = (w, h) == (720, 1280) and au and 6.5 + pra <= d <= 7.3 + pra
     cat(f"gaya {g}", "OK" if ok else "GAGAL", f"{w}x{h}, {d:.1f} dtk, audio={'ya' if au else 'tidak'}, {time.time() - t0:.0f} dtk render")
 
 if "musik" in want and os.path.exists("hasil/uji-clean.mp4"):
